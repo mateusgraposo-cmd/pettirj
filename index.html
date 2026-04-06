@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petti Rj | Pet Sitter & Dog Walker no Rio de Janeiro</title>
+  <meta name="description" content="Sou Gabrielle, pet sitter e dog walker autônoma na Zona Sul e Centro do Rio de Janeiro. Cuido do seu pet com amor e dedicação." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:   #2ecc71;
+      --green-d: #27ae60;
+      --teal:    #1abc9c;
+      --sand:    #fdf6ec;
+      --dark:    #1a1a2e;
+      --white:   #ffffff;
+      --gray:    #f4f4f4;
+      --radius:  18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 6vw;
+      background: rgba(255,255,255,0.93);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+    }
+
+    .nav-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.55rem;
+      color: var(--green-d);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .nav-logo i { font-size: 1.3rem; color: var(--green); }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none; color: var(--dark);
+      font-weight: 700; font-size: 0.95rem;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--green-d); }
+
+    .nav-cta {
+      background: var(--green);
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 50px;
+      transition: background .2s !important;
+    }
+
+    .nav-cta:hover { background: var(--green-d) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e8f5e9 0%, #f0fdf4 45%, #e0f7fa 100%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 48px;
+      padding: 120px 6vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%232ecc71' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-content { z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 0.8rem; font-weight: 800;
+      padding: 7px 18px; border-radius: 50px;
+      margin-bottom: 22px; letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em { font-style: normal; color: var(--green-d); }
+
+    .hero p {
+      font-size: 1.1rem; color: #555;
+      line-height: 1.7; margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+      padding: 15px 32px; border-radius: 50px;
+      font-size: 1rem; font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(46,204,113,.35);
+      transition: transform .2s, box-shadow .2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(46,204,113,.45); }
+
+    .btn-secondary {
+      background: transparent; color: var(--green-d);
+      padding: 15px 32px; border-radius: 50px;
+      font-size: 1rem; font-weight: 800;
+      text-decoration: none;
+      border: 2.5px solid var(--green);
+      transition: background .2s, color .2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { background: var(--green); color: var(--white); }
+
+    .hero-stats {
+      display: flex; gap: 36px; margin-top: 48px; flex-wrap: wrap;
+    }
+
+    .stat strong { display: block; font-size: 1.8rem; font-weight: 900; color: var(--green-d); }
+    .stat span { font-size: 0.85rem; color: #777; font-weight: 600; }
+
+    /* Hero Photo */
+    .hero-photo {
+      z-index: 1;
+      position: relative;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      max-width: 520px;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 32px 32px 120px 32px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.18);
+      display: block;
+      margin-left: auto;
+    }
+
+    .hero-photo-badge {
+      position: absolute;
+      bottom: 28px; left: -24px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.14);
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .hero-photo-badge i {
+      font-size: 1.6rem;
+      color: var(--green);
+    }
+
+    .hero-photo-badge strong { display: block; font-size: 0.95rem; font-weight: 800; }
+    .hero-photo-badge span { font-size: 0.78rem; color: #888; }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 6vw; }
+
+    .section-tag {
+      display: inline-block;
+      background: #e8f5e9; color: var(--green-d);
+      font-size: 0.8rem; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 900; line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem; color: #666;
+      max-width: 540px; line-height: 1.7;
+      margin-bottom: 52px;
+    }
+
+    /* ── GALERIA ── */
+    #galeria { background: var(--dark); padding: 72px 6vw; }
+
+    #galeria .section-tag { background: rgba(46,204,113,.15); color: var(--green); }
+    #galeria .section-title { color: var(--white); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 240px 240px;
+      gap: 14px;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+      display: block;
+    }
+
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .gallery-item.tall { grid-row: span 2; }
+
+    .gallery-item.wide { grid-column: span 2; }
+
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.5) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+      display: flex; align-items: flex-end; padding: 16px;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-overlay span {
+      color: var(--white); font-size: 0.85rem; font-weight: 700;
+    }
+
+    /* ── SERVIÇOS ── */
+    #servicos { background: var(--white); }
+
+    .services-header { text-align: center; }
+    .services-header .section-sub { margin: 0 auto 52px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--sand);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      border: 2px solid transparent;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+
+    .service-card:hover {
+      border-color: var(--green);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(46,204,113,.13);
+    }
+
+    .service-icon {
+      width: 58px; height: 58px;
+      background: var(--green);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .service-icon i { font-size: 1.5rem; color: var(--white); }
+
+    .service-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
+    .service-card p { color: #666; line-height: 1.65; font-size: 0.95rem; }
+
+    .service-price {
+      margin-top: 18px;
+      display: inline-block;
+      background: var(--green);
+      color: var(--white);
+      font-size: 0.82rem; font-weight: 800;
+      padding: 5px 14px; border-radius: 50px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    #como-funciona { background: var(--gray); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px; text-align: center;
+    }
+
+    .step { display: flex; flex-direction: column; align-items: center; }
+
+    .step-icon-wrap {
+      width: 72px; height: 72px;
+      background: var(--white);
+      border: 2.5px solid var(--green);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .step-icon-wrap i { font-size: 1.7rem; color: var(--green-d); }
+
+    .step-num {
+      position: absolute; top: -8px; right: -8px;
+      width: 24px; height: 24px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 0.75rem; font-weight: 900;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .step h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+    .step p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+    /* ── ÁREAS ── */
+    #areas { background: var(--dark); color: var(--white); }
+
+    #areas .section-tag { background: rgba(46,204,113,.15); color: var(--green); }
+    #areas .section-title { color: var(--white); }
+    #areas .section-sub { color: #aaa; }
+
+    .areas-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .area-card {
+      background: rgba(255,255,255,.06);
+      border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: var(--radius); padding: 32px 28px;
+      transition: border-color .25s, background .25s;
+    }
+
+    .area-card:hover { border-color: var(--green); background: rgba(46,204,113,.07); }
+
+    .area-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+
+    .area-icon {
+      width: 48px; height: 48px;
+      background: rgba(46,204,113,.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .area-icon i { font-size: 1.3rem; color: var(--green); }
+
+    .area-card h3 { font-size: 1.3rem; font-weight: 900; color: var(--green); }
+    .area-card .area-tag { font-size: 0.8rem; color: #888; font-weight: 600; }
+
+    .area-neighborhoods {
+      list-style: none;
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+
+    .area-neighborhoods li {
+      background: rgba(255,255,255,.08); color: #ddd;
+      font-size: 0.82rem; font-weight: 700;
+      padding: 5px 12px; border-radius: 50px;
+    }
+
+    /* ── DIFERENCIAIS ── */
+    #diferenciais { background: var(--white); }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .diff-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 24px; border-radius: var(--radius);
+      border: 1.5px solid #eee;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .diff-item:hover { border-color: var(--green); box-shadow: 0 8px 24px rgba(46,204,113,.1); }
+
+    .diff-icon {
+      width: 50px; height: 50px; flex-shrink: 0;
+      background: #e8f5e9; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .diff-icon i { font-size: 1.25rem; color: var(--green-d); }
+
+    .diff-item h4 { font-size: 1rem; font-weight: 800; margin-bottom: 5px; }
+    .diff-item p { font-size: 0.88rem; color: #666; line-height: 1.55; }
+
+    /* ── DEPOIMENTOS ── */
+    #depoimentos { background: linear-gradient(135deg, #e8f5e9 0%, #f0fdf4 100%); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .testimonial {
+      background: var(--white); border-radius: var(--radius);
+      padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    }
+
+    .stars { margin-bottom: 14px; color: #f39c12; font-size: 0.95rem; }
+    .stars i { margin-right: 2px; }
+
+    .testimonial p {
+      font-size: 0.95rem; color: #555;
+      line-height: 1.7; margin-bottom: 20px; font-style: italic;
+    }
+
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--green); color: var(--white);
+      font-size: 1.1rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-name { font-weight: 800; font-size: 0.92rem; }
+    .author-pet { font-size: 0.78rem; color: #888; }
+
+    /* ── CTA ── */
+    #contato {
+      background: var(--green); text-align: center; padding: 90px 6vw;
+    }
+
+    #contato h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 900; color: var(--white); margin-bottom: 16px;
+    }
+
+    #contato p {
+      color: rgba(255,255,255,.85); font-size: 1.1rem;
+      max-width: 460px; margin: 0 auto 36px; line-height: 1.65;
+    }
+
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-white {
+      background: var(--white); color: var(--green-d);
+      padding: 15px 34px; border-radius: 50px;
+      font-size: 1rem; font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
+      transition: transform .2s, box-shadow .2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.2); }
+
+    .btn-outline-white {
+      background: transparent; color: var(--white);
+      padding: 15px 34px; border-radius: 50px;
+      font-size: 1rem; font-weight: 800;
+      text-decoration: none;
+      border: 2.5px solid rgba(255,255,255,.7);
+      transition: background .2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    .btn-outline-white:hover { background: rgba(255,255,255,.15); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); color: #aaa; padding: 48px 6vw 28px; }
+
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 32px; margin-bottom: 40px;
+    }
+
+    .footer-brand .nav-logo { color: var(--green); }
+    .footer-brand p { margin-top: 12px; font-size: 0.9rem; max-width: 240px; line-height: 1.65; }
+
+    .footer-col h4 { color: var(--white); font-weight: 800; font-size: 0.95rem; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a { color: #aaa; text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+    .footer-col ul a:hover { color: var(--green); }
+    .footer-col ul a i { margin-right: 6px; width: 16px; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; font-size: 0.85rem;
+    }
+
+    .footer-bottom a { color: var(--green); text-decoration: none; }
+
+    /* ── WA FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 60px; height: 60px;
+      background: #25d366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: var(--white);
+      box-shadow: 0 6px 24px rgba(37,211,102,.5);
+      transition: transform .2s, box-shadow .2s;
+      animation: pulse-wa 2.5s ease-in-out infinite;
+    }
+
+    .wa-float i { font-size: 1.7rem; }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,.6); }
+
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,.5); }
+      50% { box-shadow: 0 6px 36px rgba(37,211,102,.8), 0 0 0 8px rgba(37,211,102,.15); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-photo { display: none; }
+      .areas-wrapper { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      section { padding: 64px 5vw; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .gallery-item.tall { grid-row: span 1; }
+      .gallery-item.wide { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <i class="fa-solid fa-paw"></i> Petti Rj
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#como-funciona">Como Funciona</a></li>
+      <li><a href="#areas">Onde Atuamos</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="https://wa.me/5521999999999" class="nav-cta">Agendar Agora</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-location-dot"></i> Zona Sul &amp; Centro do Rio
+      </div>
+      <h1>Seu pet merece <em>cuidado de verdade</em> enquanto você não está</h1>
+      <p>Sou a Gabrielle, pet sitter e dog walker autônoma apaixonada por animais. Ofereço passeios e cuidados diários com atenção personalizada para o seu melhor amigo.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/5521999999999" class="btn-primary">
+          <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+        </a>
+        <a href="#servicos" class="btn-secondary">Ver Serviços</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>500+</strong>
+          <span>Pets atendidos</span>
+        </div>
+        <div class="stat">
+          <strong>4.9 <i class="fa-solid fa-star" style="font-size:.9rem;color:var(--green)"></i></strong>
+          <span>Avaliação média</span>
+        </div>
+        <div class="stat">
+          <strong>3 anos</strong>
+          <span>De experiência</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <!-- Substitua o src abaixo pela foto da Gabrielle do Instagram @pettirj -->
+      <img
+        src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=600&q=80&auto=format&fit=crop"
+        alt="Gabrielle, pet sitter e dog walker"
+      />
+      <div class="hero-photo-badge">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>
+          <strong>Profissional Verificada</strong>
+          <span>Gabrielle · Petti Rj</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="section-tag">Galeria</div>
+    <h2 class="section-title" style="color:var(--white)">Momentos que eu amo registrar</h2>
+    <p class="section-sub" style="color:#aaa;margin-bottom:40px">Cada passeio, cada visita — registro tudo com carinho para você acompanhar.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item tall">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500&q=80&auto=format&fit=crop" alt="Labrador no parque" />
+        <div class="gallery-overlay"><span>Passeio no parque</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500&q=80&auto=format&fit=crop" alt="Gato fofo" />
+        <div class="gallery-overlay"><span>Visita ao gatinho</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1573865526537-6a4cf082c9a0?w=500&q=80&auto=format&fit=crop" alt="Gato relaxando" />
+        <div class="gallery-overlay"><span>Pet sitter em casa</span></div>
+      </div>
+      <div class="gallery-item wide">
+        <img src="https://images.unsplash.com/photo-1477884213360-7e9d7dcc1e48?w=800&q=80&auto=format&fit=crop" alt="Pessoa passeando com cão" />
+        <div class="gallery-overlay"><span>Dog Walker na orla</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=500&q=80&auto=format&fit=crop" alt="Cachorro feliz" />
+        <div class="gallery-overlay"><span>Amor de verdade</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="services-header">
+      <div class="section-tag">Nossos Serviços</div>
+      <h2 class="section-title">Tudo que o seu pet precisa</h2>
+      <p class="section-sub">Do passeio diário às visitas em casa para cães e gatos — cuido do seu animal com amor, atenção e responsabilidade.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-dog"></i></div>
+        <h3>Dog Walker</h3>
+        <p>Passeios individuais ou em pequenos grupos em parques e orlas da Zona Sul e Centro. Seu cão exercita, socializa e se diverte com total segurança.</p>
+        <span class="service-price">A partir de R$ 50/passeio</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-house"></i></div>
+        <h3>Pet Sitter (em casa)</h3>
+        <p>Vou até a sua casa para cuidar do seu pet — cão ou gato — enquanto você trabalha ou viaja. Alimentação, caixinha limpa, brincadeiras e muito carinho.</p>
+        <span class="service-price">A partir de R$ 80/visita</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-pills"></i></div>
+        <h3>Cuidados com Medicação</h3>
+        <p>Administração de remédios, dietas especiais e acompanhamento de pets idosos ou em recuperação. Cuidado personalizado e atencioso.</p>
+        <span class="service-price">Consulte valores</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-camera"></i></div>
+        <h3>Relatório com Fotos</h3>
+        <p>Em todos os serviços você recebe atualizações em tempo real pelo WhatsApp com fotos e vídeos do seu pet. Tranquilidade garantida!</p>
+        <span class="service-price">Incluso em todos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div style="text-align:center">
+      <div class="section-tag">Como Funciona</div>
+      <h2 class="section-title">Simples, rápido e sem complicação</h2>
+      <p class="section-sub" style="margin:0 auto 52px">Em 4 passos seu pet já está sendo cuidado com todo o amor que merece.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-icon-wrap">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span class="step-num">1</span>
+        </div>
+        <h3>Entre em Contato</h3>
+        <p>Mande uma mensagem no WhatsApp ou Instagram. Respondo rapidinho!</p>
+      </div>
+      <div class="step">
+        <div class="step-icon-wrap">
+          <i class="fa-solid fa-handshake"></i>
+          <span class="step-num">2</span>
+        </div>
+        <h3>Apresentação Gratuita</h3>
+        <p>Agendo uma visita gratuita para conhecer seu pet e entender todas as necessidades dele.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon-wrap">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span class="step-num">3</span>
+        </div>
+        <h3>Agendamento</h3>
+        <p>Escolha os dias e horários que melhor se encaixam na sua rotina.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon-wrap">
+          <i class="fa-solid fa-paw"></i>
+          <span class="step-num">4</span>
+        </div>
+        <h3>Serviço + Atualizações</h3>
+        <p>Cuido do seu pet e te mando fotos e vídeos durante todo o processo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREAS -->
+  <section id="areas">
+    <div class="section-tag">Onde Atuamos</div>
+    <h2 class="section-title">Zona Sul &amp; Centro do Rio</h2>
+    <p class="section-sub">Atendemos os principais bairros das duas regiões. Não encontrou o seu? Fale conosco!</p>
+    <div class="areas-wrapper">
+      <div class="area-card">
+        <div class="area-header">
+          <div class="area-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+          <div>
+            <h3>Zona Sul</h3>
+            <span class="area-tag">Orla, lagoa e além</span>
+          </div>
+        </div>
+        <ul class="area-neighborhoods">
+          <li>Ipanema</li><li>Leblon</li><li>Copacabana</li><li>Botafogo</li>
+          <li>Flamengo</li><li>Catete</li><li>Glória</li><li>Leme</li>
+          <li>Lagoa</li><li>Jardim Botânico</li><li>Gávea</li><li>Humaitá</li>
+          <li>Laranjeiras</li><li>Cosme Velho</li><li>Urca</li><li>Vidigal</li>
+        </ul>
+      </div>
+      <div class="area-card">
+        <div class="area-header">
+          <div class="area-icon"><i class="fa-solid fa-city"></i></div>
+          <div>
+            <h3>Centro</h3>
+            <span class="area-tag">Coração da cidade</span>
+          </div>
+        </div>
+        <ul class="area-neighborhoods">
+          <li>Centro</li><li>Lapa</li><li>Santa Teresa</li><li>Rio Comprido</li>
+          <li>Cidade Nova</li><li>Estácio</li><li>Saúde</li><li>Gamboa</li>
+          <li>Santo Cristo</li><li>Catumbi</li><li>Paquetá</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="diferenciais">
+    <div style="text-align:center">
+      <div class="section-tag">Por que a Gabrielle?</div>
+      <h2 class="section-title">Cuidado que faz a diferença</h2>
+      <p class="section-sub" style="margin:0 auto 48px">Mais do que um serviço, sou uma extensão da família do seu pet.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-item">
+        <div class="diff-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <h4>Profissional de Confiança</h4>
+          <p>Trabalho com referências verificadas e experiência comprovada no cuidado de cães e gatos.</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-icon"><i class="fa-solid fa-user-check"></i></div>
+        <div>
+          <h4>Atendimento Individual</h4>
+          <p>Sou eu quem cuida do seu pet — sempre. Sem terceirizar, sem surpresas.</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-icon"><i class="fa-solid fa-images"></i></div>
+        <div>
+          <h4>Fotos e Vídeos</h4>
+          <p>Mando atualizações em tempo real pelo WhatsApp em todos os atendimentos.</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-icon"><i class="fa-solid fa-comments"></i></div>
+        <div>
+          <h4>Comunicação Direta</h4>
+          <p>Você fala diretamente comigo, em qualquer etapa. Sem intermediários.</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-icon"><i class="fa-solid fa-heart"></i></div>
+        <div>
+          <h4>Amor de Verdade</h4>
+          <p>Sou tutora de pet e sei o que é confiar o seu melhor amigo a alguém. Cuido como se fosse meu.</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-icon"><i class="fa-solid fa-star"></i></div>
+        <div>
+          <h4>Avaliação 4.9/5</h4>
+          <p>Mais de 500 tutores satisfeitos com avaliação média de 4.9 estrelas no Google e Instagram.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos">
+    <div style="text-align:center">
+      <div class="section-tag">Depoimentos</div>
+      <h2 class="section-title">O que nossos clientes dizem</h2>
+      <p class="section-sub" style="margin:0 auto 48px">A satisfação dos tutores (e dos pets!) é a nossa maior recompensa.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p>"Minha cachorra Luna ama os passeios com a Gabrielle! As fotos que recebo sempre me deixam feliz de ver ela tão animada. Super recomendo para quem mora em Ipanema!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">C</div>
+          <div>
+            <div class="author-name">Carla M.</div>
+            <div class="author-pet">Tutora da Luna (Golden, Ipanema)</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p>"Viajei por 10 dias e deixei meus dois gatos com a Gabrielle. Recebia atualizações todos os dias, fotos, vídeos. Voltei e eles estavam ótimos. Confiança total!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <div class="author-name">Rafael S.</div>
+            <div class="author-pet">Tutor do Figo e da Menta (gatos, Botafogo)</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p>"Meu pet é idoso e precisa de cuidados especiais com medicação. A Gabrielle cuida dele com uma atenção incrível. Não troco por nada. Atende aqui no Centro também!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div>
+            <div class="author-name">Mariana T.</div>
+            <div class="author-pet">Tutora do Bob (SRD, Centro)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contato">
+    <h2>Vamos cuidar do seu pet juntos?</h2>
+    <p>Me manda uma mensagem agora e agendamos uma visita de apresentação gratuita. Sem compromisso!</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5521999999999?text=Oi%20Gabrielle!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Petti%20Rj." class="btn-white">
+        <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp
+      </a>
+      <a href="https://www.instagram.com/pettirj/" class="btn-outline-white">
+        <i class="fa-brands fa-instagram"></i> Ver no Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo"><i class="fa-solid fa-paw"></i> Petti Rj</a>
+        <p>Sou Gabrielle, pet sitter e dog walker autônoma na Zona Sul e Centro do Rio de Janeiro.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos"><i class="fa-solid fa-dog"></i>Dog Walker</a></li>
+          <li><a href="#servicos"><i class="fa-solid fa-house"></i>Pet Sitter</a></li>
+          <li><a href="#servicos"><i class="fa-solid fa-moon"></i>Hospedagem Noturna</a></li>
+          <li><a href="#servicos"><i class="fa-solid fa-cat"></i>Visita para Gatos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Regiões</h4>
+        <ul>
+          <li><a href="#areas"><i class="fa-solid fa-umbrella-beach"></i>Zona Sul</a></li>
+          <li><a href="#areas"><i class="fa-solid fa-city"></i>Centro do Rio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5521999999999"><i class="fa-brands fa-whatsapp"></i>(21) 9 9999-9999</a></li>
+          <li><a href="mailto:contato@pettirj.com.br"><i class="fa-solid fa-envelope"></i>contato@pettirj.com.br</a></li>
+          <li><a href="https://www.instagram.com/pettirj/"><i class="fa-brands fa-instagram"></i>@pettirj</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Petti Rj. Todos os direitos reservados.</span>
+      <span>Feito com <i class="fa-solid fa-heart" style="color:var(--green)"></i> para os pets do Rio</span>
+    </div>
+  </footer>
+
+  <!-- WA FLOAT -->
+  <a href="https://wa.me/5521999999999?text=Oi%20Gabrielle!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Petti%20Rj." class="wa-float" title="Falar no WhatsApp" target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+</body>
+</html>
